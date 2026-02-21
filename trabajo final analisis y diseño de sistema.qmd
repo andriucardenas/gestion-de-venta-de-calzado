@@ -1,14 +1,14 @@
 ---
----
-title: "Gestión de Ventas: Campaña Escolar StatLab"
+
+title: "Gestión de Ventas: Campaña Escolar"
 author: "Tu Nombre"
-format: 
+format:
   html:
     toc: true
     toc-location: right
-    number-sections: true
-    theme: cosmo
 ---
+
+## Configuración y Carga de Datos
 
 ```{r setup, include=FALSE}
 # Configuración inicial y carga de librerías
@@ -32,42 +32,52 @@ df_pedidos <- data.frame(
   Cantidad = ifelse(Mes == "Marzo", sample(2:4, n(), replace = TRUE), sample(1:2, n(), replace = TRUE)),
   Precio_Final = ifelse(Mes == "Marzo" & Categoria %in% c("Niño", "Niña"), Precio_Base + 100, Precio_Base),
   Ingreso_Total = Precio_Final * Cantidad
+)
+```
 ---
 
-# Objetivo del Proyecto
+# ##Objetivo del Proyecto
 
 Analizar la demanda de calzado durante el primer trimestre para optimizar la campaña escolar, identificando los segmentos de mayor valor y el retorno de inversión en publicidad.
 
-## Etapa de Recolección de Datos
+## ##Etapa de Recolección de Datos
 
 Se utiliza una simulación de 100 registros de ventas que representan el comportamiento de los clientes en los meses de Enero, Febrero y Marzo.
 
-# Análisis Descriptivo de los Datos
+# ##Análisis Descriptivo de los Datos
 
 Identificar patrones de consumo y distribución de ingresos por mes y categoría.
 
-```{r}# Visualización de ingresos por mes}
+```{r}
+# Visualización de ingresos por mes
 ggplot(df_pedidos, aes(x = Mes, y = Ingreso_Total, fill = Mes)) +
   geom_boxplot() +
   theme_minimal() +
   labs(title = "Distribución de Ingresos por Mes", y = "Soles (S/.)")
-
+  
 ```
 
-# Identificación de Relaciones y Tendencias
+\`\`\`
+
+# ##Identificación de Relaciones y Tendencias
 
 Modelar la relación entre la inversión en publicidad y las ventas totales obtenidas.
 
-```{r}# Modelo de Regresión Lineal}
+```{r}
+# Modelo de Regresión Lineal
 modelo_ventas <- lm(Ingreso_Total ~ Publicidad + Mes, data = df_pedidos)
 summary(modelo_ventas)
+
 ```
 
-# Evaluación de Hipótesis
+\`\`\`
+
+# ##Evaluación de Hipótesis
 
 Validar si existe una diferencia estadísticamente significativa entre las ventas de Marzo (Campaña) y los meses previos.
 
-```{r}# Prueba T entre Enero y Marzo}
+```{r}
+# Prueba T entre Enero y Marzo
 v_enero <- df_pedidos$Ingreso_Total[df_pedidos$Mes == "Enero"]
 v_marzo <- df_pedidos$Ingreso_Total[df_pedidos$Mes == "Marzo"]
 
@@ -75,3 +85,5 @@ prueba_t <- t.test(v_enero, v_marzo)
 print(prueba_t)
 
 ```
+
+\`\`\`
